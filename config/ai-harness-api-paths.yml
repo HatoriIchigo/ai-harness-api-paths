@@ -1,0 +1,38 @@
+# ai-harness-api-paths 設定ファイル
+# 配置先: <プロジェクトルート>/.claude/harness/config/ai-harness-api-paths.yml
+# 書き込み系ツール（Write / Edit / MultiEdit）の PostToolUse で、書き込んだソースを tree-sitter で
+# AST 解析し、OpenAPI 仕様の API パスが定数ファイル以外にハードコードされていれば deny（exit 2）する。
+# 定数ファイル自身は、仕様の全パスが定義されているか・仕様に無いパスが無いかを検査する。
+
+# 検査エントリ。各エントリは ifspec / target / constants のマップ。
+#   ifspec    … OpenAPI 仕様（YAML / JSON）。プロジェクトルートからの相対パス（glob 不可）
+#   target    … API パスを書いてはいけない対象ソースの glob（** / * / ? 使用可）
+#   constants … パスの集約先。このファイルだけが API パスを書ける。相対パス（glob 不可）
+#
+# constants が target の内側にあってもよい（定数ファイルの検査が優先される）。
+# テスト等を検査対象外にしたい場合は、単に target に含めなければよい
+# （どの target にもマッチしないファイルは管理対象外＝許可）。
+files:
+  - ifspec: docs/openapi.yml
+    target: src/main/**/*.ts
+    constants: src/main/constants/apiConstants.ts
+
+# ai-harness-main --fire での能動スキャン設定。
+# 全 target を走査してハードコードを探し、全 constants を仕様と突き合わせる。
+#
+# exclude に一致するディレクトリを部分木ごと除外し（どの深さでも枝刈り）、一致するファイルも走査から外す。
+# exclude は target と同じ glob を解釈する（**=任意段のディレクトリ / *=区切りを跨がない任意長 / ?=任意1文字）。
+# フルパスと各 / 区切りサフィックスに照合されるため、名前指定・パス指定・glob のいずれも書ける:
+#   - node_modules      … どの深さの node_modules も除外
+#   - .claude/harness   … ハーネス管理ディレクトリをパス指定で除外
+#   - "**/dist"         … 任意段下の dist を除外
+#
+# gitignore: true にすると、git が無視する（未追跡かつ ignore の）ファイル／ディレクトリも走査対象から外す。
+# 各階層の .gitignore・否定(!)・core.excludesFile・.git/info/exclude を尊重（git に問い合わせる）。
+# git 未導入・非リポジトリのときは警告して無効化し、スキャンは継続する。既定は false。
+fire:
+  gitignore: true
+  exclude:
+    - .git
+    - node_modules
+    - dist
