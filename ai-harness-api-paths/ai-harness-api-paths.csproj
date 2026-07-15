@@ -24,4 +24,9 @@
     <PackageReference Include="Microsoft.OpenApi.YamlReader" Version="3.8.0" />
   </ItemGroup>
 
+  <!-- 各プロジェクトの .claude/rules へ配布する rule 本文。CopyRule が末尾 .rule.md の埋め込みを配置する。 -->
+  <ItemGroup>
+    <EmbeddedResource Include="api-paths.rule.md" />
+  </ItemGroup>
+
 </Project>

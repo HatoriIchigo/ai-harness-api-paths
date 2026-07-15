@@ -36,6 +36,9 @@ public sealed class ApiPathsPlugin : PluginBase
 
     public override string ConfigName => "ai-harness-api-paths.yml";
 
+    /// <summary>埋め込み rule（<c>api-paths.rule.md</c>）を各プロジェクトの <c>.claude/rules</c> へ配布する。</summary>
+    public override bool ProvidesRule => true;
+
     /// <summary>ファイルを書き込む対象ツール。</summary>
     private static readonly HashSet<string> TargetTools =
         new(StringComparer.Ordinal) { "Write", "Edit", "MultiEdit" };
