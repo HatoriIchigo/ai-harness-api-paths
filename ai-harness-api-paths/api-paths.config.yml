@@ -1,0 +1,9 @@
+# ai-harness-api-paths 設定ファイル（有効化時に自動生成された雛形）。
+# 既定のエントリはどのファイルにもマッチしないプレースホルダ＝実質何も検査しません。
+# 検査するには ifspec（OpenAPI 仕様）/ target（検査対象 glob）/ constants（パスの集約先）を
+# 実プロジェクトのパスに書き換えてください。ifspec / constants は実ファイルを読むため glob 不可です。
+# （files を空にすると有効エントリが無い＝対応言語のソース書き込みが全 deny＝フェイルクローズになります。）
+files:
+  - ifspec: "__ai_harness_placeholder__/openapi.yml"
+    target: "__ai_harness_placeholder__/**/*.__disabled__"
+    constants: "__ai_harness_placeholder__/constants.__disabled__"
