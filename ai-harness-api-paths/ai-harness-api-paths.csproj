@@ -7,6 +7,8 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>ai_harness_api_paths</RootNamespace>
     <AssemblyName>ai-harness-api-paths</AssemblyName>
+    <Version>0.1.0</Version>
+    <InformationalVersion>0.1.0</InformationalVersion>
     <!-- NuGet 依存（TreeSitter.DotNet / Microsoft.OpenApi）は lib/ へ同梱する必要があるため出力へコピーする。 -->
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
@@ -26,7 +28,9 @@
 
   <!-- .claude/rules へ配布する rule（CopyRule）と、有効化時に無ければ置くデフォルト設定（CopyDefaultConfig）。 -->
   <ItemGroup>
-    <EmbeddedResource Include="api-paths.rule.md" />
+    <EmbeddedResource Include="../resources/rules/api-paths.rule.md">
+      <LogicalName>rules/api-paths.rule.md</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="api-paths.config.yml" />
   </ItemGroup>
 
